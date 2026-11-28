@@ -188,6 +188,33 @@
       "request": "karim",
       "voice": "karim=Achird",
       "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "at": "2026-11-28T19:28:21.789Z",
+      "day": "2026-11-28",
+      "episode": "memory-rewritten",
+      "lang": "ar-EG",
+      "request": "adasa",
+      "voice": "adasa=Iapetus",
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "at": "2026-11-28T19:29:10.213Z",
+      "day": "2026-11-28",
+      "episode": "memory-rewritten",
+      "lang": "ar-EG",
+      "request": "karim",
+      "voice": "karim=Achird",
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "at": "2026-11-28T19:29:53.221Z",
+      "day": "2026-11-28",
+      "episode": "memory-rewritten",
+      "lang": "ar-EG",
+      "request": "nour",
+      "voice": "nour=Leda",
+      "model": "gemini-3.8-flash-tts"
     }
   ]
 }
