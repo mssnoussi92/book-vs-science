@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schemas/approvals.schema.json",
+  "sources": {
+    "on": "2026-11-28",
+    "words": "Je valide 4407b7, feba80, 9037a9 avec ⚖️ (Recommandé) : sources et script de « choisis ta difficulté », badge ⚖️ à certitude très basse",
+    "via": "conversation",
+    "hash": "4407b71f64e8a8216aa1db85d27736b5cc49965ca4b52ce52ef67460565524f4"
+  },
+  "script": {
+    "ar-EG": {
+      "on": "2026-11-28",
+      "words": "Je valide 4407b7, feba80, 9037a9 avec ⚖️ (Recommandé) : sources et script de « choisis ta difficulté », badge ⚖️ à certitude très basse",
+      "via": "conversation",
+      "hash": "feba8072670ff4b1051e262901e43e29d2a135deceecaf36bdcddd802a09a633"
+    },
+    "en": {
+      "on": "2026-11-28",
+      "words": "Je valide 4407b7, feba80, 9037a9 avec ⚖️ (Recommandé) : sources et script de « choisis ta difficulté », badge ⚖️ à certitude très basse",
+      "via": "conversation",
+      "hash": "9037a9819116f1ebdeaf47317774220819c74d87733a03e0e42fe0f728eed171"
+    }
+  },
+  "voice": {},
+  "video": {}
+}

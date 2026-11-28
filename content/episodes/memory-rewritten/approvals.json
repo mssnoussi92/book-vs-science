@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schemas/approvals.schema.json",
+  "sources": {
+    "on": "2026-11-28",
+    "words": "Je valide 2c7429, 4558af, 1c5f54 (Recommandé) : sources et script de « la mémoire » (aucun taux à l'écran, rien sur un traumatisme, personne n'est le menteur)",
+    "via": "conversation",
+    "hash": "2c7429844ee78775ebe6b5e0594b9b870ca76e8ee1f0d334c373150e0cedf79c"
+  },
+  "script": {
+    "ar-EG": {
+      "on": "2026-11-28",
+      "words": "Je valide 2c7429, 4558af, 1c5f54 (Recommandé) : sources et script de « la mémoire » (aucun taux à l'écran, rien sur un traumatisme, personne n'est le menteur)",
+      "via": "conversation",
+      "hash": "4558afd9f4e0829ce70e48883a00df7f30647b6bac23b719d8c7d2204abe1026"
+    },
+    "en": {
+      "on": "2026-11-28",
+      "words": "Je valide 2c7429, 4558af, 1c5f54 (Recommandé) : sources et script de « la mémoire » (aucun taux à l'écran, rien sur un traumatisme, personne n'est le menteur)",
+      "via": "conversation",
+      "hash": "1c5f5469dda701aba157d0ad095631d7b21e9246a1f0f6e4fd1427b3c8cb2470"
+    }
+  },
+  "voice": {},
+  "video": {}
+}
