@@ -21,5 +21,12 @@
     }
   },
   "voice": {},
-  "video": {}
+  "video": {
+    "ar-EG": {
+      "on": "2026-11-28",
+      "words": "Je valide e63c87",
+      "via": "conversation",
+      "hash": "e63c8758680124fb47dd60e889abe36dffdc9c5e245ddff0ba12115f1f8e83d5"
+    }
+  }
 }

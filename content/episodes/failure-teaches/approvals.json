@@ -21,5 +21,12 @@
     }
   },
   "voice": {},
-  "video": {}
+  "video": {
+    "ar-EG": {
+      "on": "2026-11-28",
+      "words": "Je valide 93a7a6",
+      "via": "conversation",
+      "hash": "93a7a6b726664ce928bfe9239ce4c03756b4b198e2f8f36584fb76bc9fefe0e6"
+    }
+  }
 }
