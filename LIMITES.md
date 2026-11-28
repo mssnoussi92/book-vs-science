@@ -42,7 +42,11 @@ Ce qui reste fragile, dit franchement. Premier jet (2026-11-22, conception) ; co
   réplique très courte se reconnaît mal (« بطّل زعل بقى! » à 0,48). Shorts 2 et 3 (2026-11-23) : **4 prises sur 6
   refusées** par leurs silences (Gemini garde jusqu'à 1,7 s de silence dans une réplique : « والعلم؟ … مش بالظبط ») ;
   bornes posées à la main d'après les silences et les mots horodatés de Whisper (`--bounds`), puis acceptées par Whisper
-  (0,66 à 0,99). À outiller : proposer les bornes depuis l'alignement Whisper, la personne ne faisant que vérifier.
+  (0,66 à 0,99). **Outillé le 2026-11-28** : `py/bvs_audio/propose_bounds.py` aligne les mots horodatés de Whisper sur
+  les répliques et met chaque coupe dans le plus long silence entre deux répliques ; ses bornes passent ensuite par
+  `check_split.py`, qui seul décide. L'échec et la mémoire : 4 prises refusées par leurs silences, 4 bornes proposées
+  acceptées du premier coup. Il échoue franchement (sans bornes) quand une réplique n'a aucun mot reconnu ou qu'aucun
+  silence ne sépare deux répliques : là, encore à la main.
 - **Ce qui tient à l'écran** : compter les mots ou les caractères ne suffit pas (deux textes « conformes » sortaient sur
   trois lignes, coupés). `bvs fit` mesure chaque carte, légende et écran de sous-titres dans Chromium, police et tailles
   réelles (9:16) ; à lancer avant de présenter un script. Il signale aujourd'hui 5 textes **anglais** trop longs (cartes
