@@ -187,17 +187,30 @@ export function build(repo: Repo, e: EpisodeEntry, opts: TimelineOptions): { tim
     speak("takeaway.orientation", "takeaway", ep.cast.narrator, "warm");
     orientation = { f0: o0, f1: f, text: text("takeaway.orientation") };
   }
+  // what holds in the takeaway has faded out (10 frames) when the share card begins: one card at a time (owner's pilot
+  // review)
+  holdTo(tHeld, f - 10);
   let share: Timeline["cards"]["share"];
   if (lang.texts["share"]) { share = { f0: f, f1: f + fr(SHARE), text: text("share") }; f += fr(SHARE); }
-  holdTo(tHeld, f);
   parts.push({ kind: "takeaway", scope: "takeaway", f0: t0, f1: f });
 
-  // The study card comes with the first line that rests on it (never on a claim it does not support), until the
-  // nuance card or the takeaway.
-  const onScreenFor = new Set(ep.verdict.assessments.filter((a) => a.evidence.some((x) => x.source === ep.verdict.onScreen && x.relation !== "contradicts")).map((a) => a.claim));
-  const restsOn = ep.verdict.beats.find((b) => b.kind === "line" && b.claims.some((c) => onScreenFor.has(c)));
+  // The study card comes with the first line that cites the study on screen (`cites`) and leaves at the first later line
+  // that cites only others: its reference would sign another study's figure. Lines that cite nothing fall back on their
+  // claims: the first line resting on a claim the study supports, until a line resting only on claims it does not
+  // (money-happiness: Thomson's card under « في مصر » and the ceiling, which it does not test). Then the nuance card or
+  // the takeaway ends it.
+  const vLines = ep.verdict.beats.flatMap((b) => (b.kind === "line" ? [b] : []));
+  const shown = ep.verdict.onScreen;
+  const byCites = vLines.some((b) => b.cites?.length);
+  const onScreenFor = new Set(ep.verdict.assessments.filter((a) => a.evidence.some((x) => x.source === shown && x.relation !== "contradicts")).map((a) => a.claim));
+  const rests = (b: (typeof vLines)[number]) => (byCites ? !!b.cites?.includes(shown) : b.claims.some((c) => onScreenFor.has(c)));
+  const leaves = (b: (typeof vLines)[number]) => (byCites ? !!b.cites?.length && !b.cites.includes(shown) : b.claims.length > 0 && !b.claims.some((c) => onScreenFor.has(c)));
+  const from = vLines.findIndex(rests);
+  const restsOn = from >= 0 ? vLines[from] : undefined;
   const studyFrom = (restsOn && lines.find((l) => l.key === `verdict.${restsOn.id}`)?.f0) ?? v0 + fr(1.0);
-  const studyTo = nuance ? nuance.f0 : t0;
+  const off = from >= 0 ? vLines.slice(from + 1).find(leaves) : undefined;
+  const offAt = off ? lines.find((l) => l.key === `verdict.${off.id}`)?.f0 : undefined;
+  const studyTo = offAt ?? (nuance ? nuance.f0 : t0);
 
   for (const t of Object.values(mouths)) t.sort((a, b) => a.f - b.f);
   // The takes of a replayed scene: from its first character beat (after the narrator's word) to the rewind, then from
@@ -222,6 +235,10 @@ export function build(repo: Repo, e: EpisodeEntry, opts: TimelineOptions): { tim
     if (a.fx?.id === "rewind") sfx.push({ f: a.f0, kind: "rewind", frames: Math.max(1, a.f1 - a.f0) });
     if (a.fx?.id === "spiral" && a.part !== "hook") sfx.push({ f: a.f0, kind: "swirl" });
     if (a.fx?.id === "thought-bubble" || a.fx?.id === "two-way") sfx.push({ f: a.f0, kind: "pop" });
+    if (a.fx?.id === "choices") sfx.push({ f: a.f0, kind: "whoosh" });
+    if (a.fx?.id === "notification") sfx.push({ f: a.f0, kind: "ping" });
+    if (a.fx?.id === "choices" && a.fx.params.countdown) for (let s = 3; s >= 1; s--) { const t = a.f1 - s * FPS; if (t >= a.f0) sfx.push({ f: t, kind: "tick" }); }
+    if (a.prop?.state === "chosen" && !firstSeen.has(`${a.who}:chosen`)) { firstSeen.add(`${a.who}:chosen`); sfx.push({ f: a.f0, kind: "ding" }); }
   }
   for (const l of lines) if (l.inner) sfx.push({ f: l.f0, kind: "pop" });
   // Footsteps: a character who comes into a scene for a line (state.presence: ENTER frames before its first line of a take).

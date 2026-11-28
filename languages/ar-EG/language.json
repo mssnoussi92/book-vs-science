@@ -6,7 +6,9 @@
   "wordsPerSecond": 2.1,
   "limits": {
     "hookFrameWords": 6,
+    "hookFrameChars": 34,
     "bookCardWords": 12,
+    "studyCardWords": 12,
     "lineChars": 160
   },
   "lexicons": {

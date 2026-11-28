@@ -6,7 +6,7 @@ import { Easing, interpolate, useCurrentFrame } from "remotion";
 import type { Timeline } from "../schema/timeline.ts";
 import { FONT } from "./fonts.ts";
 import { ZONES, type Aspect, type Box } from "./layout.ts";
-import { lineAt, readingChunks } from "./state.ts";
+import { lineAt, onCard, readingChunks } from "./state.ts";
 
 export type ChromeTheme = { ink: string; paper: string; accent: string; card: string; cardInk: string };
 export const DEFAULT_THEME: ChromeTheme = { ink: "#17181d", paper: "#f6f3ec", accent: "#e0a83a", card: "#fffaf0", cardInk: "#17181d" };
@@ -183,7 +183,7 @@ const TextCard: React.FC<{ tl: Timeline; aspect: Aspect; theme: ChromeTheme; car
       </g>
       <foreignObject x={z.x + 30} y={z.y + 100} width={z.w - 60} height={z.h - 110}>
         {/* A short card (a nuance in four words) is read at a glance: larger. */}
-        <div dir={tl.dir} style={{ fontFamily: FONT, fontSize: card.text.length <= 32 ? 58 : 40, fontWeight: 800, color: theme.cardInk, textAlign: "center", lineHeight: 1.3, textWrap: "balance" }}>{card.text}</div>
+        <div dir={tl.dir} style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontSize: card.text.length <= 32 ? 58 : 40, fontWeight: 800, color: theme.cardInk, textAlign: "center", lineHeight: 1.3, textWrap: "balance" }}>{card.text}</div>
       </foreignObject>
     </Panel>
   );
@@ -218,7 +218,7 @@ export const Subtitles: React.FC<{ tl: Timeline; aspect: Aspect; theme: ChromeTh
   const f = useCurrentFrame();
   const l = lineAt(tl, f);
   const z = ZONES[aspect].subtitles;
-  if (!l || !l.words.length || f < tl.cards.firstFrame.f1) return null;
+  if (!l || !l.words.length || f < tl.cards.firstFrame.f1 || onCard(tl, l, f)) return null;
   let idx = l.words.findIndex((w) => f >= w.f0 && f < w.f1);
   if (idx < 0) idx = f < l.words[0]!.f0 ? 0 : l.words.length - 1;
   const [a, b] = readingChunks(l.words).find(([s, e]) => idx >= s && idx < e) ?? [0, l.words.length];

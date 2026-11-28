@@ -6,6 +6,11 @@ import { POSES, mix, type Pose } from "../rig/skeleton.ts";
 import type { Timeline, TimedAction, TimedLine, VisemeName } from "../schema/timeline.ts";
 
 export const lineAt = (tl: Timeline, f: number): TimedLine | undefined => tl.lines.find((l) => f >= l.f0 && f < l.f1);
+
+/** A line a card already shows word for word (the nuance, the orientation line, when they are said): its subtitles
+ *  would put the same sentence twice on screen (« one text at a time », owner's pilot review). */
+export const onCard = (tl: Timeline, l: TimedLine, f: number): boolean =>
+  [tl.cards.nuance, tl.cards.orientation].some((c) => !!c && f >= c.f0 && f < c.f1 && c.text === l.text);
 export const partAt = (tl: Timeline, f: number) => tl.parts.find((p) => f >= p.f0 && f < p.f1) ?? tl.parts.at(-1)!;
 
 export function mouthAt(tl: Timeline, who: string, f: number): VisemeName {
@@ -92,12 +97,24 @@ export function presence(tl: Timeline, who: string, f: number): number {
   }
   if (part.kind !== "scene") return 1;
   const lines = tl.lines.filter((l) => l.part === "scene" && l.f0 >= part.f0 && l.f0 < part.f1);
-  if (!lines.length || lines[0]!.speaker === who) return 1;
+  // The lead lives the problem: there from the scene's first image, even while the narrator speaks over it first.
+  if (!lines.length || who === leadOf(tl)) return 1;
   const cuts = tl.actions.filter((a) => a.fx?.id === "rewind" && a.f0 >= part.f0 && a.f0 < part.f1).map((a) => a.f0);
   const bounds = [part.f0, ...cuts, part.f1];
   const i = bounds.findIndex((b, j) => f >= b && f < (bounds[j + 1] ?? Infinity));
   const [s, e] = [bounds[i]!, bounds[i + 1]!];
   const mine = lines.find((l) => l.speaker === who && l.f0 >= s && l.f0 < e);
   if (!mine) return 0;
-  return Math.max(0, Math.min(1, (f - (mine.f0 - ENTER)) / WALK));
+  const come = Math.max(0, Math.min(1, (f - (mine.f0 - ENTER)) / WALK));
+  // Alone, a character thinks; with the other, speaks (the owner's pilot review): when the lead thinks after the
+  // other's last line of the take, the other walks out first (the challenge of memory-rewritten).
+  const last = lines.filter((l) => l.speaker === who && l.f0 >= s && l.f0 < e).at(-1)!;
+  const thought = lines.find((l) => l.speaker === leadOf(tl) && l.inner && l.f0 > last.f1 && l.f0 < e);
+  return thought ? Math.min(come, Math.max(0, Math.min(1, (thought.f0 - f) / WALK))) : come;
+}
+
+/** Who lives the problem: the first character to speak in a scene (not the narrator over it); the first of the cast
+ *  when no scene line exists yet. */
+export function leadOf(tl: Timeline): string {
+  return tl.lines.find((l) => l.part === "scene" && !l.over && l.speaker !== tl.cast.narrator)?.speaker ?? tl.cast.characters[0]!;
 }

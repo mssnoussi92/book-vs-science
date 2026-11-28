@@ -1,0 +1,87 @@
+{
+  "doi": "10.1037/xlm0001529",
+  "status": "pass",
+  "checks": [
+    {
+      "name": "exists",
+      "result": "pass",
+      "detail": "known by Crossref and OpenAlex"
+    },
+    {
+      "name": "not-a-notice",
+      "result": "pass",
+      "detail": "not a correction, comment or other notice"
+    },
+    {
+      "name": "title",
+      "result": "pass",
+      "detail": "score 1.00 (whole title) against « The misinformation effect: A contemporary replication and extension of Loftus et al. (1978) to investigate its underlying mechanisms. » (Crossref)"
+    },
+    {
+      "name": "first-author",
+      "result": "pass",
+      "detail": "first author « Wiechert » matches"
+    },
+    {
+      "name": "year",
+      "result": "pass",
+      "detail": "declared 2026, found 2025, 2026"
+    },
+    {
+      "name": "type",
+      "result": "pass",
+      "detail": "Crossref type « journal-article »"
+    },
+    {
+      "name": "retraction",
+      "result": "pass",
+      "detail": "no retraction, withdrawal, removal or expression of concern"
+    },
+    {
+      "name": "corrections",
+      "result": "pass",
+      "detail": "no correction or erratum"
+    },
+    {
+      "name": "abstract",
+      "result": "pass",
+      "detail": "read from europepmc"
+    },
+    {
+      "name": "support:misled-less-correct",
+      "result": "pass",
+      "detail": "whole sentence of the abstract; no role cue"
+    },
+    {
+      "name": "support:smaller-with-stakes",
+      "result": "pass",
+      "detail": "whole sentence of the abstract; no role cue"
+    },
+    {
+      "name": "support:not-only-demand",
+      "result": "pass",
+      "detail": "whole sentence of the abstract; no role cue"
+    },
+    {
+      "name": "support:partly-demand",
+      "result": "pass",
+      "detail": "whole sentence of the abstract; no role cue"
+    }
+  ],
+  "found": {
+    "title": "The misinformation effect: A contemporary replication and extension of Loftus et al. (1978) to investigate its underlying mechanisms.",
+    "firstAuthor": "Wiechert",
+    "years": [
+      2025,
+      2026
+    ],
+    "type": "journal-article",
+    "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition"
+  },
+  "notices": [],
+  "retracted": false,
+  "abstractFrom": "europepmc",
+  "abstractSha256": "c4619c68c5580cd96892fdb0d0b06282da586128e761de178f53bfa87f5153fc",
+  "checkedOn": "2026-11-26",
+  "tool": "bvs-sources@0.1"
+}

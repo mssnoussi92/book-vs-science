@@ -440,6 +440,13 @@
                             "pattern": "^[a-z][a-z0-9]{0,11}$"
                           }
                         },
+                        "cites": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9-]{1,59}$"
+                          }
+                        },
                         "voice": {
                           "default": "spoken",
                           "type": "string",
@@ -774,6 +781,13 @@
                         "items": {
                           "type": "string",
                           "pattern": "^[a-z][a-z0-9]{0,11}$"
+                        }
+                      },
+                      "cites": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]{1,59}$"
                         }
                       },
                       "voice": {
@@ -1247,6 +1261,13 @@
                           "pattern": "^[a-z][a-z0-9]{0,11}$"
                         }
                       },
+                      "cites": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]{1,59}$"
+                        }
+                      },
                       "voice": {
                         "default": "spoken",
                         "type": "string",
@@ -1536,6 +1557,13 @@
                         "items": {
                           "type": "string",
                           "pattern": "^[a-z][a-z0-9]{0,11}$"
+                        }
+                      },
+                      "cites": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]{1,59}$"
                         }
                       },
                       "voice": {

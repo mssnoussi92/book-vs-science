@@ -3,12 +3,12 @@
 // (text on a flat ground retained the least in the owner's own figures).
 import type React from "react";
 import { Easing, interpolate } from "remotion";
-import { RainCloud, Rewind, Spiral, ThoughtBubble, TwoWay } from "../../packages/rig/fx.tsx";
+import { RainCloud, Rewind, Spiral, ThoughtBubble, TwoWay, Notification, Meter } from "../../packages/rig/fx.tsx";
 import { INK } from "../../packages/rig/Rig.tsx";
 import type { PartProps, StyleModule } from "../../packages/video/contract.ts";
 import { FONT } from "../../packages/video/fonts.ts";
 import { Actor } from "../../packages/video/stage.tsx";
-import { effectsAt, lineAt } from "../../packages/video/state.ts";
+import { effectsAt, leadOf, lineAt, onCard } from "../../packages/video/state.ts";
 
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const COLORS: Record<string, string> = { nour: "#2f8f8a", karim: "#e07a3a", adasa: "#3f4d8c" };
@@ -25,7 +25,7 @@ const Medallion: React.FC<PartProps & { who: string }> = ({ tl, f, who }) => {
       <g clipPath="url(#med)">
         {isNarrator
           ? <Actor tl={tl} f={f} who={who} x={540} y={MED.cy - 8} s={0.74} />
-          : <Actor tl={tl} f={f} who={who} x={532} y={MED.cy + 262} s={1.75} facing={who === "nour" ? -1 : 1} />}
+          : <Actor tl={tl} f={f} who={who} x={532} y={MED.cy + 262} s={1.75} facing={who === leadOf(tl) ? 1 : -1} />}
       </g>
     </g>
   );
@@ -35,7 +35,7 @@ const Medallion: React.FC<PartProps & { who: string }> = ({ tl, f, who }) => {
  *  only, moved with position: relative: an inline-block would break the order of an English title inside Arabic. */
 const Words: React.FC<PartProps> = ({ tl, f }) => {
   const l = lineAt(tl, f);
-  if (!l || f < tl.cards.firstFrame.f1) return null;     // the first frame's card is the only text while it is up
+  if (!l || f < tl.cards.firstFrame.f1 || onCard(tl, l, f)) return null;     // one text at a time: the first frame's card, a card that says the line
   const chunk = 8;
   const idx = Math.max(0, l.words.findIndex((w) => f >= w.f0 && f < w.f1));
   const start = l.words.length > chunk ? Math.floor(idx / chunk) * chunk : 0;
@@ -63,7 +63,7 @@ const Words: React.FC<PartProps> = ({ tl, f }) => {
 };
 
 const Stage: React.FC<PartProps> = (p) => {
-  const who = lineAt(p.tl, p.f)?.speaker ?? (p.part.kind === "scene" || p.part.kind === "hook" ? "karim" : p.tl.cast.narrator);
+  const who = lineAt(p.tl, p.f)?.speaker ?? (p.part.kind === "scene" || p.part.kind === "hook" ? leadOf(p.tl) : p.tl.cast.narrator);
   const fx = effectsAt(p.tl, p.f);
   const top = MED.cy - MED.r - 60;
   return (
@@ -74,6 +74,8 @@ const Stage: React.FC<PartProps> = (p) => {
         if (id === "spiral") return <Spiral key={e.id} x={600} y={top} size={Number(e.fx!.params.size ?? 1) + 1} f={p.f} />;
         if (id === "cloud") return <RainCloud key={e.id} x={430} y={top - 10} f={p.f} />;
         if (id === "thought-bubble") return <ThoughtBubble key={e.id} x={830} y={MED.cy - 40} k={e.k} image={String(e.fx!.params.image ?? "")} />;
+        if (id === "meter") return <Meter key={e.id} x={540} y={top - 40} k={Math.min(1, (p.f - e.f0) / 30)} f={p.f} level={Number(e.fx!.params.level ?? 2)} />;
+        if (id === "notification") return <Notification key={e.id} x={540} y={top - 40} k={e.k} />;
         if (id === "rewind") return <Rewind key={e.id} k={e.k} w={p.w} h={p.h} f={p.f} />;
         if (id === "two-way" && p.f < e.f1) return <TwoWay key={e.id} x={540} y={735} k={e.k} f={p.f} />;
         return null;

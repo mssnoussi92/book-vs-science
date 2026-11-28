@@ -66,6 +66,8 @@ describe("structure", () => {
   test("hooks: an action kept for every hook", () => bites("hooks", EP, (j) => { j.verdict.beats.push(act({ hooks: j.hooks.map((h: { id: string }) => h.id) })); }));
   test("hooks: a caption on a hook's action", () => bites("hooks", EP, (j) => { j.hooks[1].beats = [act({ caption: true })]; }));
   test("folders: an action anchored on a line of another part", () => bites("folders", EP, (j) => { j.verdict.beats.push(act({ at: { line: "zz", word: 0 } })); }));
+  test("folders: an action anchored on a line that comes after it", () => bites("folders", EP, (j) => { j.scenes[0].beats.splice(1, 0, act({ who: j.scenes[0].beats[0].speaker, at: { line: "l2", word: 0 } })); }));
+  test("folders: a line that cites a study outside the dossier", () => bites("folders", EP, (j) => { j.verdict.beats[0].cites = ["nobody-2020"]; }));
   test("folders: holds a part with nothing to hold", () => bites("folders", EP, (j) => { j.verdict.beats.push({ kind: "action", id: "a9", who: "omar", seconds: 1, gesture: "breathe", holds: "part" }); }));
   test("custom-scene: two custom scenes", () => bites("custom-scene", EP, (j) => {
     j.scenes[0].custom = "spiral";
@@ -84,6 +86,16 @@ describe("texts", () => {
     edit(root, "characters/omar/character.json", (j) => { delete j.voices; });
     assert.deepEqual(errors(check(root)).filter((i) => i.rule === "duration"), []);
   });
+  test("duration: a version longer than the minute is warned about, until the owner validates its video", () => {
+    const root = copy();
+    edit(root, "languages/ar-EG/language.json", (j) => { j.wordsPerSecond = 0.8; });
+    const warned = (r: string) => check(r).filter((i) => i.rule === "duration" && i.severity === "warn" && i.message.startsWith("ar-EG"));
+    assert.equal(warned(root).length, 1);
+    writeFileSync(join(root, "content/episodes/example/approvals.json"), JSON.stringify({ video: { "ar-EG": { on: "2026-11-22", words: "je valide cette version", via: "conversation", hash: "0".repeat(64) } } }));
+    assert.equal(warned(root).length, 0);
+  });
+  test("lengths: a study card too long for its box", () => bites("lengths", AR, (j) => { j.texts["verdict.card"] = "تحليل لـ 40 دراسة عن العادة دي والتوتر في الشغل وفي البيت عند الكبار والصغار"; }));
+  test("lengths: a first frame of few but long words, on three lines", () => bites("lengths", AR, (j) => { j.texts["hook.h2.frame"] = "«الفلوس ما بتشتريش السعادة»… والرضا؟"; }));
   test("lengths: a first frame too long to read in a second", () => bites("lengths", AR, (j) => { j.texts["hook.h2.frame"] = "جرب ده تلات ثواني بس وانت قاعد مكانك"; }));
   test("no-author-name: the author named in a line", () => bites("no-author-name", AR, (j) => { j.texts["book.l1"] = "جين إكزامبل بتقول إن العادة دي بتقلل التوتر."; }));
   test("numbers: a figure that no cited source holds", () => bites("numbers", AR, (j) => { j.texts["verdict.card"] = "تحليل لـ 57 دراسة"; }));
@@ -100,6 +112,18 @@ describe("texts", () => {
   });
   test("generalizations: the narrator generalizes about a group", () => bites("generalizations", AR, (j) => { j.texts["book.l1"] = "الكتاب بيقول إن الستات كلهم متوترين."; }));
   test("applicability: no Arab sample, and nobody says it", () => bites("applicability", AR, (j) => { j.texts["verdict.nuance"] = "الأثر صغير."; }));
+  test("applicability: one Arab sample elsewhere in the dossier does not lift the line", () => {
+    const root = copy();
+    edit(root, AR, (j) => { j.texts["verdict.nuance"] = "الأثر صغير."; });
+    edit(root, "content/sources/exp-2019.json", (j) => { j.mena = true; });
+    assert.ok(errors(check(root)).some((i) => i.rule === "applicability"));
+  });
+  test("applicability: the study on screen has an Arab sample, the line is not needed", () => {
+    const root = copy();
+    edit(root, AR, (j) => { j.texts["verdict.nuance"] = "الأثر صغير."; });
+    edit(root, "content/sources/meta-2020.json", (j) => { j.mena = true; });
+    assert.deepEqual(errors(check(root)).filter((i) => i.rule === "applicability"), []);
+  });
   test("applicability: written under the study card, no line needs to say it", () => {
     const root = copy();
     edit(root, AR, (j) => { j.texts["verdict.nuance"] = "الأثر صغير."; });
@@ -112,13 +136,15 @@ describe("book", () => {
   test("a quotation longer than 12 words", () => bites("book", AR, (j) => { j.texts["book.l1"] = "الكتاب بيقول « واحد اتنين تلاتة أربعة خمسة ستة سبعة تمانية تسعة عشرة حداشر اتناشر تلتاشر »"; }));
   test("a basis the book does not have", () => bites("book", EP, (j) => { j.book.basis = "ch9"; }));
   test("an author's article without its URL", () => bites("book", "content/books/example-book.json", (j) => { j.basis[0].kind = "author-article"; }));
-  test("a fourth episode on the same book", () => {
+  test("a fourth episode on the same book: a warning, not an error (the owner's decision, 2026-11-22)", () => {
     const root = copy();
     for (const n of [2, 3, 4]) {
       cpSync(join(root, "content/episodes/example"), join(root, `content/episodes/example${n}`), { recursive: true });
       edit(root, `content/episodes/example${n}/episode.json`, (j) => { j.id = `example${n}`; });
     }
-    assert.ok(errors(check(root)).some((i) => i.rule === "book" && i.message.includes("épisodes sur ce livre")));
+    const issues = check(root);
+    assert.ok(!errors(issues).some((i) => i.rule === "book" && i.message.includes("épisodes sur ce livre")));
+    assert.ok(issues.some((i) => i.rule === "book" && i.severity === "warn" && i.message.includes("épisodes sur ce livre")));
   });
 });
 
@@ -142,7 +168,20 @@ describe("evidence and verdict", () => {
     writeFileSync(join(root, "content/contested.json"), JSON.stringify([{ key: "exp-2019", why: "fixture: failed replication" }]));
     assert.ok(errors(check(root)).some((i) => i.rule === "verdict" && i.message.includes("contesté")));
   });
-  test("claims-said: a hook on a mixed claim (hook ≤ verdict)", () => bites("claims-said", EP, (j) => { j.hooks[0].claims = ["c1"]; j.verdict.assessments[0].direction = "mixed"; }));
+  test("claims-said: a hook that asserts a mixed claim (hook ≤ verdict)", () => bites("claims-said", EP, (j) => { j.hooks[2].claims = ["c1"]; j.verdict.assessments[0].direction = "mixed"; }));
+  test("claims-said: a question on a mixed claim of moderate certainty passes (docs/verdict.md §5)", () => {
+    const root = copy();
+    edit(root, EP, (j) => { j.hooks[0].claims = ["c1"]; j.verdict.assessments[0].direction = "mixed"; });
+    assert.deepEqual(errors(check(root)).filter((i) => i.rule === "claims-said"), []);
+  });
+  test("claims-said: a question on a very-low-certainty claim is still refused", () => bites("claims-said", EP, (j) => {
+    j.hooks[0].claims = ["c1"]; j.verdict.assessments[0].direction = "mixed"; j.verdict.assessments[0].certainty = "very-low";
+  }, { also: ["verdict"] }));
+  test("claims-said: a question on a low-certainty claim passes (money-happiness: every claim is low)", () => {
+    const root = copy();
+    edit(root, EP, (j) => { j.hooks[0].claims = ["c1"]; j.verdict.assessments[0].direction = "mixed"; j.verdict.assessments[0].certainty = "low"; j.verdict.certainty = "low"; });
+    assert.deepEqual(errors(check(root)).filter((i) => i.rule === "claims-said"), []);
+  });
   test("claims-said: a line that states an out-of-scope claim", () => bites("claims-said", EP, (j) => { j.verdict.beats[0].claims = ["c2"]; }));
   test("outcome: a scene that ends in a cure on a ⚖️", () => bites("outcome", EP, (j) => { j.scenes[0].outcome = "better"; }));
   test("takeaway: 'evidence' without any causal finding on the action", () => bites("takeaway", EP, (j) => {

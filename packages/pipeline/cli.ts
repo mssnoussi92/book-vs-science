@@ -12,6 +12,8 @@
 //                                            sends them (workflow voice, key in the environment); --dry prints the bodies
 //   bvs timeline <episode> --draft [--lang ar-EG] [--hook h1]
 //                                            the timeline the styles draw (draft: estimated durations, no voice)
+//   bvs fit [<episode>] [--lang ar-EG]       every card, caption and subtitle screen measured in Chromium with the
+//                                            house font: refuses a text that leaves its box or takes more than its lines
 //   bvs sources verify [<episode>|--all] [--live] [--write]
 //                                            checks each cited DOI (Crossref, OpenAlex, Europe PMC); --write saves .verify.json
 //                                            records the OWNER's approval, only after he gave it (CLAUDE.md)
@@ -40,6 +42,13 @@ function print(issues: Issue[]) {
 }
 
 switch (cmd) {
+  case "fit": {
+    const { fit } = await import("./fit.ts");
+    const misfits = await fit(loadRepo(ROOT), ROOT, args[0] && !args[0].startsWith("--") ? args[0] : undefined, flag("lang"));
+    for (const m of misfits) console.log(`  ${m.episode} ${m.lang} ${m.hook}  ${m.what}: ${m.lines} lignes (${m.max} au plus)${m.overflow ? ", sort de sa boîte" : ""}\n      ${m.text}`);
+    console.log(misfits.length ? `${misfits.length} texte(s) qui ne tiennent pas` : "tout tient");
+    process.exit(misfits.length ? 1 : 0);
+  }
   case "check": {
     const { blocking, gates } = print(runRules(loadRepo(ROOT)));
     if (blocking.length || (has("gate") && gates.length)) process.exit(1);
@@ -63,8 +72,8 @@ switch (cmd) {
   case "approve": {
     const [id, what] = args;
     const words = flag("words");
-    if (!id || (what !== "sources" && what !== "script") || !words) {
-      console.error('usage: bvs approve <episode> sources|script [--lang ar-EG] --words "<ses mots>" [--via <url>]');
+    if (!id || (what !== "sources" && what !== "script" && what !== "video") || !words) {
+      console.error('usage: bvs approve <episode> sources|script|video [--lang ar-EG] [--file <mp4>] --words "<ses mots>" [--via <url>]');
       process.exit(2);
     }
     const repo = loadRepo(ROOT);
@@ -78,6 +87,15 @@ switch (cmd) {
       const hash = sourcesHash(e.episode, repo.sources, repo.verifications);
       current.sources = { on, words, via, hash };
       console.log(`sources de ${id} validées : ${short(hash)}`);
+    } else if (what === "video") {
+      // the video he watched: its file's sha256 (a render that changes anything is another video)
+      const file = flag("file");
+      if (!file || !existsSync(file)) { console.error("--file <la vidéo validée>"); process.exit(2); }
+      const { createHash } = await import("node:crypto");
+      const hash = createHash("sha256").update(readFileSync(file)).digest("hex");
+      const code = flag("lang") ?? e.episode.sourceLang;
+      current.video[code] = { on, words, via, hash };
+      console.log(`vidéo ${code} de ${id} validée : ${short(hash)}`);
     } else {
       const code = flag("lang") ?? e.episode.sourceLang;
       const lang = e.langs.get(code);

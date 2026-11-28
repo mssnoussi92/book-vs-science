@@ -56,20 +56,23 @@ export const textChars: Rule = {
 
 export const lengths: Rule = {
   id: "lengths",
-  describe: "Première image d'un hook ≤ N mots, carte du livre ≤ N mots, réplique ≤ N caractères (langue).",
+  describe: "Première image d'un hook ≤ N mots et N caractères, carte du livre et carte de l'étude ≤ N mots, réplique ≤ N caractères (langue).",
   check(repo) {
     const out: Issue[] = [];
     for (const { dir, episode: ep, langs } of repo.episodes) {
       for (const [code, lang] of langs) {
         const pack = repo.languages.get(code);
         if (!pack) continue;
-        const { hookFrameWords, bookCardWords, lineChars } = pack.limits;
+        const { hookFrameWords, hookFrameChars, bookCardWords, studyCardWords, lineChars } = pack.limits;
         for (const h of ep.hooks) {
           const t = lang.texts[`hook.${h.id}.frame`];
           if (t && words(t).length > hookFrameWords) out.push({ rule: "lengths", severity: "error", where: langWhere(dir, code, `hook.${h.id}.frame`), message: `${words(t).length} mots sur la première image (${hookFrameWords} au plus : lue en une seconde, son coupé)` });
+          else if (t && t.normalize("NFC").length > hookFrameChars) out.push({ rule: "lengths", severity: "error", where: langWhere(dir, code, `hook.${h.id}.frame`), message: `${t.normalize("NFC").length} caractères sur la première image (${hookFrameChars} au plus : au-delà, elle passe sur trois lignes)` });
         }
         const card = lang.texts["book.card"];
         if (card && words(card).length > bookCardWords) out.push({ rule: "lengths", severity: "error", where: langWhere(dir, code, "book.card"), message: `${words(card).length} mots sur la carte du livre (${bookCardWords} au plus)` });
+        const study = lang.texts["verdict.card"];
+        if (study && words(study).length > studyCardWords) out.push({ rule: "lengths", severity: "error", where: langWhere(dir, code, "verdict.card"), message: `${words(study).length} mots sur la carte de l'étude (${studyCardWords} au plus : au-delà, elle déborde de sa boîte et coupe la ligne d'applicabilité)` });
         for (const p of beats(ep)) {
           const t = p.key ? lang.texts[p.key] : undefined;
           if (t && t.length > lineChars) out.push({ rule: "lengths", severity: "warn", where: langWhere(dir, code, p.key!), message: `${t.length} caractères (${lineChars} conseillés au plus)` });
@@ -233,18 +236,20 @@ export const generalizations: Rule = {
 
 export const applicability: Rule = {
   id: "applicability",
-  describe: "Sans échantillon du Moyen-Orient ou d'Afrique du Nord, la phrase d'applicabilité est dite ou écrite.",
+  describe: "Sauf si l'étude à l'écran a un échantillon du Moyen-Orient ou d'Afrique du Nord, la phrase d'applicabilité est dite ou écrite.",
   check(repo) {
     const out: Issue[] = [];
     for (const { dir, episode: ep, langs } of repo.episodes) {
       const cited = ep.verdict.assessments.flatMap((a) => a.evidence.map((e) => repo.sources.get(e.source))).filter((s) => s !== undefined);
-      if (cited.length === 0 || cited.some((s) => s.mena)) continue;
+      // Only the study on screen lifts the line: one small Arab sample elsewhere in the dossier (66 Saudi pupils on
+      // failure-teaches) does not make the evidence apply to the region (the challenge of two dossiers, 2026-11-23).
+      if (cited.length === 0 || repo.sources.get(ep.verdict.onScreen)?.mena) continue;
       if (ep.verdict.applicability === "written") continue;     // the shell writes the pack's line under the study card
       for (const [code, lang] of langs) {
         const pack = repo.languages.get(code);
         if (!pack) continue;
         const said = Object.values(lang.texts).some((t) => containsPhrase(t, pack.applicabilityLine));
-        if (!said) out.push({ rule: "applicability", severity: "error", where: `${dir}/lang/${code}.json`, message: `aucune étude citée n'a d'échantillon arabe : dire « ${pack.applicabilityLine} »` });
+        if (!said) out.push({ rule: "applicability", severity: "error", where: `${dir}/lang/${code}.json`, message: `l'étude à l'écran n'a pas d'échantillon arabe : dire « ${pack.applicabilityLine} »` });
       }
     }
     return out;

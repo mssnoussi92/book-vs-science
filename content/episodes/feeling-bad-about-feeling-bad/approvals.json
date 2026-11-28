@@ -14,12 +14,19 @@
       "hash": "ab200cec2252658ae35406e6eba13af62e22f34918977c6506054464d9dad855"
     },
     "en": {
-      "on": "2026-11-22",
-      "words": "Je valide ar-EG d45295 et en 5f06d5 (Recommandé)",
+      "on": "2026-11-28",
+      "words": "Je valide en 318da2 (Recommandé) : les deux phrases du narrateur en anglais, traduction de celles validées en arabe le 2026-11-22",
       "via": "conversation",
-      "hash": "5f06d5882a99c73e71a24ca681d152204a092f1cf60f6a8079bd36e328a5eb5a"
+      "hash": "318da2957e10278bc99c9616bc5e66a4cf7430ad9465018ca0ac1cf3f2e11752"
     }
   },
   "voice": {},
-  "video": {}
+  "video": {
+    "ar-EG": {
+      "on": "2026-11-22",
+      "words": "Super je valide cette version (pilote-montage-h1.mp4 : narrateur aux charnières, étiquettes des prises, teintes, bruitages, 78 s ; narrateur Gemini, à remplacer par une voix humaine avant publication)",
+      "via": "conversation",
+      "hash": "0f7ce16d05fdd9471ef88c671ad9e1416c4cc19a8db102d8d39454c3f4f9cedf"
+    }
+  }
 }
