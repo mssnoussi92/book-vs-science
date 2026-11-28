@@ -35,7 +35,19 @@
               "minimum": 1,
               "maximum": 9007199254740991
             },
+            "hookFrameChars": {
+              "default": 34,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
             "bookCardWords": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "studyCardWords": {
+              "default": 12,
               "type": "integer",
               "minimum": 1,
               "maximum": 9007199254740991
