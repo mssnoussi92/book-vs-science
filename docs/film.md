@@ -42,3 +42,13 @@ publicitaires au milieu (après l'entrée au Programme Partenaire).
    « courir après le bonheur » et une cinquième idée du livre.
 2. **Les shorts d'abord, le film ensuite** : les shorts mesurent l'intérêt ; le film les rassemble, puis chaque short
    est relié au film (« vidéo associée », à la main dans Studio).
+
+## Ses décisions (2026-11-30)
+
+3. **La question du film : ce qui tient et ce que le livre exagère**, pas « كام فكرة من الكتاب ده العلم بيوافق عليها؟ ».
+   Les 7 verdicts sont tous ⚖️ : un tableau de 7 cases identiques n'aurait ni suspense ni réponse. Chaque idée garde son
+   ⚖️ ; sa ligne du tableau dit ce qui tient et ce que le livre exagère, et c'est là que les idées se distinguent
+   (l'ouverture, les liaisons et la conclusion s'écrivent sur cette question).
+4. **Les 7 idées** dans le film, soit environ 12 à 14 minutes, un chapitre YouTube par idée (plus que les 9 à 11 minutes
+   prévues ; aucune idée laissée aux seuls shorts).
+5. **Pause sur la chaîne** : rien n'est écrit pour le film tant qu'il ne dit pas de reprendre.
