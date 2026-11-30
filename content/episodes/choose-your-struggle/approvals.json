@@ -21,5 +21,12 @@
     }
   },
   "voice": {},
-  "video": {}
+  "video": {
+    "ar-EG": {
+      "on": "2026-11-30",
+      "words": "Je valide bb32ee (Recommandé)",
+      "via": "conversation",
+      "hash": "bb32ee492064413399c8de1ca025bdadcd7b4d292f7498a26d7f2f0e5a1e5dc0"
+    }
+  }
 }
