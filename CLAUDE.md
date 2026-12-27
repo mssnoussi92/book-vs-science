@@ -6,7 +6,8 @@ citée à l'écran). Narration en **arabe égyptien**. Ce n'est pas une chaîne 
 
 Le propriétaire est développeur, il échange en français et travaille **depuis son téléphone** et, depuis le 2026-12-05,
 depuis un ordinateur portable (Linux) : les workflows et les secrets restent dans le cloud (GitHub Actions) ; ce dépôt
-n'a pas encore son guide pour une session sur l'ordinateur (celui de quran-themes-demo : `docs/local-environment.md`). Réponds en français ; code, noms de fichiers et commits en anglais.
+n'a pas encore son guide pour une session sur l'ordinateur (celui de quran-themes-demo : `docs/local-environment.md`).
+Réponds en français ; code, noms de fichiers et commits en anglais.
 
 **Ce fichier reste court** : il dit ce qu'une session doit savoir avant d'agir. Le pourquoi est dans
 `docs/conception.md` (la conception par subagents du 2026-11-22, ses 128 objections et leur sort) ; ce qui reste fragile
