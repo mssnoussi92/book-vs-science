@@ -733,3 +733,59 @@ Plus tard (pas bloquant pour le pilote) : nom de la chaîne (« ميزان ال�
 livres d'avance, « معمل » se lit « usine » hors d'Égypte ; à tester auprès de quelques personnes de 3 pays) ; Algieba ou
 non (à l'oreille, au casting) ; chiffres 123 pour cette chaîne ; clé OpenAlex (une adresse e-mail) ; Flash-Lite en
 secours ; cadence de lancement (3 par semaine recommandé).
+
+---
+
+## 11. Périmètre : une seule chaîne de savoir (2026-12-27)
+
+**Sa question** : ouvrir des chaînes YouTube et des pages Meta sur cinq niches de « المعرفة والوثائقيات » (تبسيط العلوم،
+التاريخ والحضارات، الفضاء والفلك، جغرافيا العالم، عالم الحيوانات), d'après une liste de catégories qu'il a envoyée.
+
+**L'avis de la session** : cinq chaînes maintenant, non ; une seule chaîne de savoir, celle-ci. Ses raisons :
+
+- Cette chaîne a 7 vidéos validées et rien en ligne depuis le 2026-11-30 : en ouvrir d'autres avant de la publier, c'est
+  produire encore sans mesurer.
+- Sur Meta, une page neuve d'un seul type de vidéo n'a rien apporté : la page test « معاك 5 ثواني » a fait les chiffres de la
+  Page (Instagram 123 vues contre 125, Facebook 210 contre 207 ; `docs/insights.md` de quran-reels, revue du 2026-11-29).
+  Chaque chaîne repart de zéro : Quran Words Daily en est à 502 abonnés sur YouTube, 234 sur Facebook et 143 sur
+  Instagram au 2026-12-26, six semaines après ses 118, 43 et 14.
+- Ce qui manque n'est pas les idées : son temps de validation, la voix (10 requêtes par jour, partagées) et les mesures.
+- Les règles des plateformes visent la forme facile de ces niches (`LIMITES.md`, « Monétisation et plateformes »).
+- Ce qui marche chez lui est original : les sketches dessinés de quran-themes-demo font 1 218 vues à 48 h sur YouTube
+  (5 vidéos) contre 410 pour les autres shorts de 16 h (10 vidéos) ; et ses sources sont vérifiées.
+
+Ce que vaut chaque niche avec les outils du dépôt (un jugement de la session, pas une mesure) :
+
+| Niche | Avis | Raison |
+|---|---|---|
+| تبسيط العلوم | la première | le pipeline existe (DOI vérifié, contre-preuve), jouée par Nour et Karim : cette chaîne, élargie à « une idée reçue confrontée à la recherche », sans dépendre d'un livre (le risque d'œuvre dérivée de la règle 3 s'éloigne) |
+| الفضاء والفلك | en série, ensuite | images de la NASA libres, celles de l'ESA avec leur crédit (fait dans « سنريهم آياتنا ») ; affirmations vérifiables |
+| جغرافيا العالم | possible, avec prudence | les cartes animées se dessinent, les données sont libres ; les frontières sont un sujet explosif pour un public arabe (celui de la Page : Algérie, Irak, Égypte et Syrie en tête) |
+| التاريخ والحضارات | pas maintenant | des sources qui se contredisent, des personnes réelles que la règle 4 interdit de dessiner, des sujets sensibles |
+| عالم الحيوانات | non | vit d'images filmées que la chaîne n'a pas ; en clips de stock, c'est la vidéo de tout le monde |
+
+**Ses réponses** (questions à choix, 2026-12-27) :
+
+1. La voie : **« book-vs-science élargie »** : une seule chaîne de savoir ; publier d'abord ses 7 vidéos déjà validées,
+   l'élargir à « تبسيط العلوم », puis tester une autre niche en série de 3 shorts ; une chaîne à part seulement sur une
+   règle écrite d'avance (comme celle du 2026-11-18 pour la Page : `docs/insights.md` de quran-reels, « une Page ou deux »).
+2. Le but : **« 1 et 2 »**, soit une audience arabe plus large et des revenus. Pour les revenus, la marche est haute
+   (`LIMITES.md` : 8 000 h de visionnage ou 20 M de vues Shorts pour une chaîne nouvelle à partir du 2027-02-01) :
+   l'audience vient d'abord, et la voix humaine du narrateur reste la condition posée le 2026-11-22.
+
+3. La voix du narrateur (lui au téléphone, un proche, ou garder la voix de synthèse) : **« Décider le 3 janvier »**.
+4. Le début de la préparation (noms proposés, textes de publication, outil pour importer une voix humaine) : **« Après la
+   revue du 3 janvier »**. Rien ne bouge donc dans ce dépôt avant cette revue ; les deux questions y sont reposées
+   (`docs/insights.md` de quran-reels, « À la revue du dimanche 3 janvier »).
+
+**Ce qui suit, dans l'ordre**, une fois sa parole donnée, et ce qui est à lui :
+
+1. La voix humaine du narrateur pour les 7 vidéos : 54 répliques, 488 mots, environ 4 minutes de parole (comptés dans les
+   fichiers des épisodes) ; qui la fait est sa décision ; les vidéos refaites avec elle sont à valider de nouveau.
+2. Le nom de la chaîne : « ميزان الكتب », retenu comme le plus sûr au §10, ne dit plus une chaîne qui sort des livres ; à
+   proposer de nouveau. Puis ses comptes (compte Google et sa propre clé de voix, YouTube, Facebook, Instagram, TikTok) :
+   créés par lui.
+3. Les textes de publication des 7 vidéos, validés par lui, et la façon de publier.
+4. L'élargissement : ce que devient la carte du livre quand il n'y a pas de livre, les règles 1 et 2 inchangées ; la
+   première ligne de `CLAUDE.md` ne change qu'à ce moment-là, sur sa décision.
+5. La série pilote d'une autre niche (3 shorts), et la règle écrite d'avance pour une chaîne à part.
