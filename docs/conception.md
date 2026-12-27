@@ -773,7 +773,12 @@ Ce que vaut chaque niche avec les outils du dépôt (un jugement de la session, 
    (`LIMITES.md` : 8 000 h de visionnage ou 20 M de vues Shorts pour une chaîne nouvelle à partir du 2027-02-01) :
    l'audience vient d'abord, et la voix humaine du narrateur reste la condition posée le 2026-11-22.
 
-**Ce qui suit, dans l'ordre**, et ce qui est à lui :
+3. La voix du narrateur (lui au téléphone, un proche, ou garder la voix de synthèse) : **« Décider le 3 janvier »**.
+4. Le début de la préparation (noms proposés, textes de publication, outil pour importer une voix humaine) : **« Après la
+   revue du 3 janvier »**. Rien ne bouge donc dans ce dépôt avant cette revue ; les deux questions y sont reposées
+   (`docs/insights.md` de quran-reels, « À la revue du dimanche 3 janvier »).
+
+**Ce qui suit, dans l'ordre**, une fois sa parole donnée, et ce qui est à lui :
 
 1. La voix humaine du narrateur pour les 7 vidéos : 54 répliques, 488 mots, environ 4 minutes de parole (comptés dans les
    fichiers des épisodes) ; qui la fait est sa décision ; les vidéos refaites avec elle sont à valider de nouveau.
