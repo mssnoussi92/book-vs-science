@@ -10,6 +10,16 @@ Ce qui reste fragile, dit franchement. Premier jet (2026-11-22, conception) ; co
 - **Narrateur synthétique** : YouTube ne monétise pas les chaînes qui « use AI-generated personas to deliver information
   on sensitive topics » (santé, finances…). Le narrateur passera à une voix humaine avant la première publication ;
   d'ici là, le risque est entier.
+- **Contenu « inauthentique »** (YouTube ; le nom date de juillet 2025, et d'après la presse la règle est rangée en trois
+  catégories depuis juillet 2026 : vidéos génériques ou faites sur un gabarit, dont les chaînes qui s'appuient surtout sur
+  l'IA pour des vidéos presque identiques ; contenu choquant ; « AI personas ») : une chaîne de savoir à voix de synthèse
+  posée sur des images de stock est le cas visé. Ce qui en éloigne cette chaîne : des scènes écrites et dessinées pour
+  chaque épisode, des sources vérifiées, un narrateur à voix humaine. À relire sur la page d'aide
+  (support.google.com/youtube/answer/1311392) avant chaque élargissement du périmètre ; lu le 2026-12-27 dans des sources
+  secondaires seulement (TechCrunch 2025-07-09, TechRepublic 2026-07-21).
+- **Meta** réduit la portée, et retire la monétisation pour un temps, des comptes qui réutilisent les vidéos d'autres
+  créateurs (annoncé en juillet 2025, creators.facebook.com/blog/combating-unoriginal-content) ; un contenu original ou
+  transformé n'est pas visé.
 - **Facebook** monétise sur invitation ; **Instagram** ne partage pas les revenus des Reels ; **TikTok** Creator Rewards
   exige plus d'une minute et des conditions de pays (sources secondaires).
 - **Étiquettes IA** : Instagram (`is_ai_generated`), TikTok (à cocher à la main sur un brouillon), description partout.
